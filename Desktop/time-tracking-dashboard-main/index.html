@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Time Tracking Dashboard</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        background-color: hsl(226, 43%, 10%);
+        font-family: Arial, sans-serif;
+        color: white;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+      }
+
+      .dashboard {
+        display: flex;
+        gap: 20px;
+        width: 1100px;
+        margin: 50px auto;
+      }
+
+      .profile-card {
+        width: 250px;
+        background-color: hsl(235, 46%, 20%);
+        border-radius: 20px;
+        overflow: hidden;
+      }
+
+      .profile-top {
+        background-color: hsl(246, 80%, 60%);
+        padding: 30px;
+      }
+
+      .profile-top img {
+        width: 80px;
+        border: 3px solid white;
+        border-radius: 50%;
+        margin-bottom: 20px;
+      }
+
+      .profile-menu {
+        padding: 20px;
+        color: #aaa;
+      }
+
+      .profile-menu p {
+        margin: 10px 0;
+        cursor: pointer;
+      }
+
+      .profile-menu p:hover {
+        color: white;
+      }
+
+      .cards {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 20px;
+        flex: 1;
+      }
+
+      .card {
+        border-radius: 20px;
+        padding-top: 40px;
+      }
+
+      .card-inner {
+        background-color: hsl(235, 46%, 20%);
+        border-radius: 20px;
+        padding: 20px;
+        height: 100%;
+      }
+
+      .card h3 {
+        font-size: 18px;
+      }
+
+      .card h2 {
+        font-size: 40px;
+        margin: 15px 0;
+      }
+
+      .card p {
+        color: #aaa;
+      }
+
+      /* colors */
+      .work {
+        background-color: hsl(15, 100%, 70%);
+      }
+      .play {
+        background-color: hsl(195, 74%, 62%);
+      }
+      .study {
+        background-color: hsl(348, 100%, 68%);
+      }
+      .exercise {
+        background-color: hsl(145, 58%, 55%);
+      }
+      .social {
+        background-color: hsl(264, 64%, 52%);
+      }
+      .selfcare {
+        background-color: hsl(43, 84%, 65%);
+      }
+    </style>
+  </head>
+  <body>
+    <section class="dashboard">
+      <div class="profile-card">
+        <div class="profile-top">
+          <img src="image-jeremy.png" alt="Jeremy" />
+          <p>Report for</p>
+          <h1>Jeremy Robson</h1>
+        </div>
+        <div class="profile-menu">
+          <p class="daily">Daily</p>
+          <p class="weekly">Weekly</p>
+          <p class="monthly">Monthly</p>
+        </div>
+      </div>
+
+      <div class="cards">
+        <div class="card work">
+          <div class="card-inner">
+            <h3>Work</h3>
+            <h2>32hrs</h2>
+            <p>Last Week - 36hrs</p>
+          </div>
+        </div>
+
+        <div class="card play">
+          <div class="card-inner">
+            <h3>Play</h3>
+            <h2>10hrs</h2>
+            <p>Last Week - 8hrs</p>
+          </div>
+        </div>
+
+        <div class="card study">
+          <div class="card-inner">
+            <h3>Study</h3>
+            <h2>4hrs</h2>
+            <p>Last Week - 7hrs</p>
+          </div>
+        </div>
+
+        <div class="card exercise">
+          <div class="card-inner">
+            <h3>Exercise</h3>
+            <h2>4hrs</h2>
+            <p>Last Week - 5hrs</p>
+          </div>
+        </div>
+
+        <div class="card social">
+          <div class="card-inner">
+            <h3>Social</h3>
+            <h2>5hrs</h2>
+            <p>Last Week - 10hrs</p>
+          </div>
+        </div>
+
+        <div class="card selfcare">
+          <div class="card-inner">
+            <h3>Self Care</h3>
+            <h2>2hrs</h2>
+            <p>Last Week - 2hrs</p>
+          </div>
+        </div>
+      </div>
+    </section>
+    <script>
+      const daily = document.querySelector(".daily");
+      const weekly = document.querySelector(".weekly");
+      const monthly = document.querySelector(".monthly");
+      const URL = "./data.json";
+      async function addDaily() {
+        const promise = await fetch(URL);
+        console.log(promise);
+        const data = await promise.json();
+        console.log(data);
+        let cards = document.querySelectorAll(".card");
+        for (let i = 0; i < data.length; i++) {
+          const card = cards[i];
+          card.innerHTML = `
+           
+          <div class="card-inner">
+            <h3>${data[i].title}</h3>
+            <h2>${data[i].timeframes.daily.current}hrs</h2>
+            <p>Last Week - ${data[i].timeframes.daily.previous}hrs</p>
+          </div>
+    
+         `;
+        }
+      }
+      async function addWeekly() {
+        const promise = await fetch(URL);
+        console.log(promise);
+        const data = await promise.json();
+        console.log(data);
+        let cards = document.querySelectorAll(".card");
+        for (let i = 0; i < data.length; i++) {
+          const card = cards[i];
+          card.innerHTML = `
+           
+          <div class="card-inner">
+            <h3>${data[i].title}</h3>
+            <h2>${data[i].timeframes.weekly.current}hrs</h2>
+            <p>Last Week - ${data[i].timeframes.weekly.previous}hrs</p>
+          </div>
+    
+         `;
+        }
+      }
+      async function addMonthly() {
+        const promise = await fetch(URL);
+        console.log(promise);
+        const data = await promise.json();
+        console.log(data);
+        let cards = document.querySelectorAll(".card");
+        for (let i = 0; i < data.length; i++) {
+          const card = cards[i];
+          card.innerHTML = `
+           
+          <div class="card-inner">
+            <h3>${data[i].title}</h3>
+            <h2>${data[i].timeframes.monthly.current}hrs</h2>
+            <p>Last Week - ${data[i].timeframes.monthly.previous}hrs</p>
+          </div>
+    
+         `;
+        }
+      }
+      daily.addEventListener("click", addDaily);
+      weekly.addEventListener("click", addWeekly);
+      monthly.addEventListener("click", addMonthly);
+    </script>
+  </body>
+</html>

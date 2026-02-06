@@ -1,0 +1,52 @@
+document.querySelector('.daily').addEventListener('click',function(){
+    document.querySelector(".hour").innerHTML=`5hrs`;
+    document.querySelector(".hourr").innerHTML=`Yesterday - 7hrs`;
+    document.querySelector(".hour1").innerHTML=`1hr`;
+    document.querySelector(".hour11").innerHTML=`Yesterday - 2hrs`;
+    document.querySelector(".hour2").innerHTML=`0hrs`;
+    document.querySelector(".hour22").innerHTML=`Yesterday - 1hr`;
+    document.querySelector(".hour3").innerHTML=`1hr`;
+    document.querySelector(".hour33").innerHTML=`Yesterday - 1hrs`;
+    document.querySelector(".hour4").innerHTML=`1hr`;
+    document.querySelector(".hour44").innerHTML=`Yesterday - 3hrs`;
+    document.querySelector(".hour5").innerHTML=`0hrs`;
+    document.querySelector(".hour55").innerHTML=`Yesterday - 1hr`;  
+    document.querySelector('.daily').style.color = "white";
+    document.querySelector('.weekly').style.color = "grey";
+    document.querySelector('.monthly').style.color = "grey";
+});
+document.querySelector('.monthly').addEventListener('click',function(){
+    document.querySelector(".hour").innerHTML=`103hr`;
+    document.querySelector(".hourr").innerHTML=`Last Month - 128hrs`;
+    document.querySelector(".hour1").innerHTML=`23hrs`;
+    document.querySelector(".hour11").innerHTML=`Last Month - 29hrs`;
+    document.querySelector(".hour2").innerHTML=`13hrs`;
+    document.querySelector(".hour22").innerHTML=`Last Month - 19hrs`;
+    document.querySelector(".hour3").innerHTML=`11hrs`;
+    document.querySelector(".hour33").innerHTML=`Last Month - 18hrs`;
+    document.querySelector(".hour4").innerHTML=`21hrs`;
+    document.querySelector(".hour44").innerHTML=`Last Month - 23hrs`;
+    document.querySelector(".hour5").innerHTML=`7hrs`;
+    document.querySelector(".hour55").innerHTML=`Last Month - 11hrs`;  
+    document.querySelector('.daily').style.color = "grey";
+    document.querySelector('.weekly').style.color = "grey";
+    document.querySelector('.monthly').style.color = "white";
+});
+
+document.querySelector('.weekly').addEventListener('click',function(){
+    document.querySelector(".hour").innerHTML=`32hrs`;
+    document.querySelector(".hourr").innerHTML=`Last Week - 36hrs`;
+    document.querySelector(".hour1").innerHTML=`10hrs`;
+    document.querySelector(".hour11").innerHTML=`Last Week - 8hrs`;
+    document.querySelector(".hour2").innerHTML=`4hrs`;
+    document.querySelector(".hour22").innerHTML=`Last Week - 7hrs`;
+    document.querySelector(".hour3").innerHTML=`4hrs`;
+    document.querySelector(".hour33").innerHTML=`Last Week - 5hrs`;
+    document.querySelector(".hour4").innerHTML=`5hrs`;
+    document.querySelector(".hour44").innerHTML=`Last Week - 10hrs`;
+    document.querySelector(".hour5").innerHTML=`2hrs`;
+    document.querySelector(".hour55").innerHTML=`Last Week - 2hrs`;  
+    document.querySelector('.daily').style.color = "grey";
+    document.querySelector('.weekly').style.color = "white";
+    document.querySelector('.monthly').style.color = "grey";
+});
